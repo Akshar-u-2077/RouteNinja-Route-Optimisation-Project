@@ -1,8 +1,14 @@
-# Module 4 Baseline â€” User Workspace & Route Management
+# Module 4 Baseline â€” User Entry Point & Navigation
 
 **Owner:** Akshar
 **Status:** Agreed baseline
 **Module:** User Workspace & Route Management
+
+## Scope
+
+Module 4 provides the authenticated user entry point to RouteNinja. Its responsibility is limited to authentication, the user dashboard, and basic navigation to the application's main functionalities.
+
+Module 4 does not own the business logic or data management of Modules 1, 2, or 3.
 
 ## 1. Authentication
 
@@ -10,118 +16,66 @@
 - Hash passwords using bcrypt; never store plaintext passwords.
 - Issue and verify JWTs.
 - Derive the authenticated `userId` from the verified JWT.
-- Use the authenticated user identity for all workspace data access.
+- Protect authenticated application routes.
+- Provide logout by clearing the client session/token.
 
-## 2. Dashboard
+## 2. User dashboard
 
-- Provide an overview of the user's workspace.
-- Provide navigation to vehicles, saved routes, route history, and preferences.
-- Show activity summaries for the authenticated user.
+- Provide the main landing page after login.
+- Display a clear overview of the RouteNinja application.
+- Provide basic activity or status summaries when data is available from the other modules.
+- Do not duplicate calculations, optimization, geospatial processing, or intelligence analysis performed by other modules.
 
-## 3. Vehicle management
+## 3. Basic navigation
 
-Store and manage detailed vehicle records owned by the authenticated user. Each vehicle record must include:
+Provide navigation from the dashboard to the main application functionalities:
 
-- `vehicleId` â€” unique saved vehicle identifier.
-- `registration` â€” vehicle registration number.
-- `vehicleType` â€” vehicle category, such as car, van, truck, or motorcycle.
-- `capacity` â€” vehicle carrying capacity.
-- `fuelType` â€” one of `petrol`, `diesel`, `CNG`, or `electric`.
-- `mileage` â€” fuel mileage for petrol, diesel, and CNG vehicles.
-- `energyEfficiency` â€” energy consumption efficiency for electric vehicles.
+- Location and delivery management from Module 1.
+- Route optimization from Module 2.
+- Route intelligence and decision support from Module 3.
+- Return to the dashboard.
+- Logout.
 
-Support creating, retrieving, viewing, updating, and deleting the user's saved vehicles.
+Navigation must respect authentication and must not expose protected functionality to unauthenticated users.
 
-## 4. Saved routes
+## 4. Express gateway and entry-point integration
 
-- Save route information for the authenticated user.
-- Retrieve saved routes.
-- View the details of a saved route when needed.
-- Reuse a saved route for future planning.
-- Delete a saved route.
-- Preserve the route information required by the other services during integration.
-- Store the originating optimization `runId`, when the route comes from Module 2.
-- Store the ordered route sequence, including the return to the fixed depot for a closed route.
-- Store the selected algorithm: `nearest_neighbor` or `nearest_neighbor_2opt`.
-- Store route metrics: total distance in kilometres, total duration in minutes, computation time in milliseconds, feasibility, and improvement percentage when provided.
-
-## 5. Route history
-
-Maintain the user's full route-planning history, including:
-
-- Planning metrics.
-- Applied constraints and optimization configuration.
-- Route snapshots.
-- The selected vehicle and its `vehicleId`.
-- The saved route reference, when applicable.
-- The Module 2 optimization `runId`, when applicable.
-- The ordered location ID sequence and fixed start/depot information.
-- The algorithm and measured optimization results.
-
-## 6. Optimization integration
-
-Module 4 consumes Module 2's optimization service through the Express gateway. Module 4 does not implement or duplicate Nearest Neighbor, 2-Opt, TSP, matrix validation, or route-cost calculation.
-
-When a user requests or saves an optimized route, the gateway must support the following Module 2 integration flow:
-
-1. Forward the approved optimization request to the optimization service.
-2. Receive the optimization `runId`, status, ordered route, algorithm, and route metrics.
-3. Preserve the result for saved-route and route-history workflows.
-4. Allow a saved optimization result to be retrieved or reused.
-5. Retrieve a previous optimization run when the user requests its details.
-6. Distinguish an optimization failure from a workspace database-save failure.
-
-Module 4 must consume the agreed Module 2 endpoints and response fields:
-
-- `POST /api/optimization/solve`
-- `POST /api/optimization/compare`
-- `GET /api/optimization/runs/{run_id}`
-- `GET /api/optimization/health`
-- `runId` and status
-- Ordered route including the return to the depot
-- Algorithm
-- Total distance in kilometres
-- Total duration in minutes
-- Computation time in milliseconds
-- Feasibility
-- Improvement percentage when applicable
-
-## 7. User preferences
-
-- Store and retrieve the user's selected or default vehicle.
-- Store the selected vehicle's `vehicleId` and relevant vehicle information when required.
-- Store application preferences.
-- Allow preferences to be updated by the authenticated user.
-
-## 7. Information supplied through the Express gateway
-
-Module 4 stores and supplies the following information to other modules when required:
-
-1. `userId` â€” identifies the authenticated user.
-2. `vehicleId` â€” identifies the saved or selected vehicle.
-3. `vehicleType` â€” identifies the selected vehicle category.
-4. `fuelType` â€” petrol, diesel, CNG, or electric.
-5. `mileage` or `energyEfficiency` â€” based on the vehicle's fuel type.
-6. Saved route information â€” supplied when a saved route is selected or reused.
-7. Selected vehicle and user preferences â€” including the default vehicle.
-
-Module 4 stores and transfers this information. It does not perform geocoding, road-distance calculation, route optimization, or route intelligence analysis.
-
-## 8. Express gateway
-
-- Provide the central Node.js and Express API gateway.
+- Provide the central Node.js and Express API gateway for the application entry point.
 - Expose REST/JSON APIs under `/api/v1`.
-- Handle authentication and access control.
-- Orchestrate communication with the other services.
-- Pass Module 4 workspace information to other modules through documented service contracts.
+- Handle authentication and JWT verification.
+- Apply user access protection to gateway routes.
+- Route requests to the appropriate Module 1, Module 2, or Module 3 service when integration is required.
+- Preserve the authenticated `userId` when forwarding authorized requests.
+- Distinguish gateway/authentication errors from downstream service errors.
 - Keep geospatial, optimization, and intelligence business logic in their respective modules.
 
-## 9. Technology and data decisions
+Module 4 does not implement geocoding, road-distance calculation, route optimization, route intelligence, vehicle calculations, or route-analysis logic.
 
-- **Database:** PostgreSQL with a `workspace` schema.
+## 5. Minimal user information
+
+Module 4 manages only the information required for authentication and navigation:
+
+- User identity derived from the verified JWT.
+- Basic user profile information required by the dashboard.
+- Authentication/session state.
+- Navigation and service-access status.
+
+Vehicle details, saved routes, route history, optimization results, explanations, simulations, fuel estimates, cost estimates, emissions, and risk analysis remain owned by the relevant modules unless the team later agrees on a documented integration contract.
+
+## 6. Technology decisions
+
+- **Database:** PostgreSQL; authentication/user data may use the agreed `workspace` schema.
 - **Backend:** Node.js + Express.
 - **Frontend:** React.
-- **Identifiers:** UUIDs.
+- **Authentication:** bcrypt and JWT.
+- **Identifiers:** UUIDs where user identifiers are required.
 - **JSON fields:** camelCase.
 - **User roles:** Single user type; role-based access control is not required.
-- **Privacy:** Workspace data must be scoped to the authenticated user.
+- **Privacy:** Authenticated user identity must be derived from the verified JWT.
+
+## Out of scope for Module 4
+
+- Module 1 geospatial processing and location management.
+- Module 2 optimization algorithms and optimization persistence.
+- Module 3 explanations, alternatives, simulations, comparisons, fuel/cost/emission estimates, and risk analysis.
+- Vehicle management, saved-route management, route history, and user preference business logic unless explicitly reassigned later.

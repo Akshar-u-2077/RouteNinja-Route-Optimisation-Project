@@ -1,139 +1,89 @@
-# Module 4 â€” User Workspace & Route Management
+# Module 4 â€” User Entry Point & Navigation
 
 **Owner:** Akshar
 **Status:** Planned (not implemented)
 **Baseline:** [MODULE_4/baseline.md](./MODULE_4/baseline.md)
 
-This checklist is the working to-do list for Module 4. It follows the agreed baseline only.
+This checklist follows the agreed limited scope for Module 4.
 
 **Stack**
 - Backend: Node.js + Express
-- Database: PostgreSQL, schema `workspace`
 - Frontend: React
-- Users: one user type (no roles)
+- Database: PostgreSQL for authentication/user data where required
+- Authentication: bcrypt and JWT
+- Users: one user type
 
-**Out of scope for this module**
-- Geocoding, maps, and road matrices (Module 1)
-- Optimization algorithms (Module 2)
-- Explanations, simulations, and estimates (Module 3)
+**Module 4 owns:** authentication, dashboard, basic navigation, and the Express gateway entry point.
+
+**Module 4 does not own:** geospatial logic, optimization logic, route intelligence, vehicle business logic, saved-route business logic, or route-history business logic.
 
 ---
 
 ## 1. Authentication
 
-- [ ] Design `users` table (email, bcrypt password hash, timestamps)
+- [ ] Design the user authentication data model
 - [ ] Register with email and password
-- [ ] Hash passwords with bcrypt (never store plaintext)
-- [ ] Login and return a JWT
-- [ ] Middleware that verifies the JWT and reads the user id from it
-- [ ] React register page
+- [ ] Hash passwords with bcrypt
+- [ ] Login and issue a JWT
+- [ ] Verify JWTs in protected requests
+- [ ] Derive `userId` from the verified JWT
+- [ ] Protect authenticated application routes
+- [ ] Implement logout by clearing client session/token
 - [ ] React login page
-- [ ] Keep the token and send it on later requests
-- [ ] Logout (clear the token on the client)
+- [ ] React registration page
 
 ## 2. Dashboard
 
-- [ ] Protected dashboard route (only after login)
-- [ ] Navigation between dashboard, vehicles, saved routes, history, and preferences
-- [ ] Overview counts: vehicles, saved routes, recent history
-- [ ] Short activity summary of recent planning actions
+- [ ] Create the post-login dashboard page
+- [ ] Show the RouteNinja application overview
+- [ ] Show basic activity/status summaries when supplied by other modules
+- [ ] Show loading, empty, and error states
+- [ ] Do not duplicate calculations from Modules 1, 2, or 3
 
-## 3. Vehicle management
+## 3. Basic navigation
 
-- [ ] Design `vehicles` table: vehicle ID, registration, vehicle type, capacity, fuel type, mileage/energy efficiency, owner
-- [ ] Create a vehicle
-- [ ] List the logged-in user's vehicles
-- [ ] View one vehicle
-- [ ] Update a vehicle
-- [ ] Delete a vehicle
-- [ ] React vehicle list and vehicle form
+- [ ] Add navigation from the dashboard to Module 1
+- [ ] Add navigation from the dashboard to Module 2
+- [ ] Add navigation from the dashboard to Module 3
+- [ ] Add a return-to-dashboard action
+- [ ] Add logout navigation/action
+- [ ] Prevent unauthenticated access to protected pages
+- [ ] Add route-not-found handling
 
-## 4. Saved routes
+## 4. Express gateway
 
-- [ ] Design `saved_routes` table owned by the logged-in user
-- [ ] Save a route
-- [ ] List saved routes
-- [ ] View one saved route
-- [ ] Reuse a saved route (load it again for planning)
-- [ ] Delete a saved route
-- [ ] Store the originating Module 2 optimization `runId` when applicable
-- [ ] Store the ordered route sequence, including the return to the fixed depot
-- [ ] Store algorithm and route metrics: distance, duration, computation time, feasibility, and improvement percentage when provided
-- [ ] React saved-routes page
+- [ ] Create the Node.js/Express gateway
+- [ ] Use JSON and the `/api/v1` prefix
+- [ ] Add authentication/JWT middleware
+- [ ] Add protected entry-point routes
+- [ ] Forward requests to the correct module service when integration is required
+- [ ] Preserve the verified `userId` when forwarding authorized requests
+- [ ] Distinguish gateway/authentication errors from downstream service errors
+- [ ] Do not place Module 1, 2, or 3 business logic in the gateway
 
-## 5. Route history
+## 5. Integration contract preparation
 
-- [ ] Design `route_history` table
-- [ ] Store a planning record: metrics, constraints, optimization configuration, route snapshot, selected vehicle ID, and saved route reference
-- [ ] Store Module 2 `runId`, ordered location IDs, depot, algorithm, and measured results when applicable
-- [ ] List history for the logged-in user
-- [ ] View one history record
-- [ ] React history page
+- [ ] Document the dashboard-to-module navigation contract
+- [ ] Document the gateway service URLs/configuration
+- [ ] Agree with Module 1 on access/navigation requirements
+- [ ] Agree with Module 2 on access/navigation requirements
+- [ ] Agree with Module 3 on access/navigation requirements
+- [ ] Use mock downstream responses until the other services are ready
 
-## 6. Optimization integration
+## 6. Validation
 
-- [ ] Forward optimization requests through the Express gateway; do not implement NN or 2-Opt in Module 4
-- [ ] Consume `POST /api/optimization/solve`
-- [ ] Consume `POST /api/optimization/compare`
-- [ ] Consume `GET /api/optimization/runs/{run_id}`
-- [ ] Consume `GET /api/optimization/health`
-- [ ] Receive and preserve `runId`, status, ordered route, algorithm, distance, duration, computation time, feasibility, and improvement percentage
-- [ ] Distinguish optimization failure from workspace database-save failure
-- [ ] Allow optimization results to be saved, retrieved, and reused
+- [ ] Register successfully
+- [ ] Log in successfully
+- [ ] Reject invalid credentials
+- [ ] Reject missing or invalid JWTs on protected routes
+- [ ] Open the dashboard after successful login
+- [ ] Navigate to Modules 1, 2, and 3
+- [ ] Log out and confirm protected pages are inaccessible
+- [ ] Verify downstream service errors are shown clearly
 
-## 7. User preferences
+## Out of scope
 
-- [ ] Design `user_preferences` table
-- [ ] Store a default/selected vehicle ID
-- [ ] Store selected vehicle information when required
-- [ ] Store application preferences
-- [ ] Read and update preferences for the logged-in user
-- [ ] React preferences page
-
-## 8. Express gateway
-
-- [ ] Create the Express app under `backend/gateway`
-- [ ] Use `/api/v1` and JSON
-- [ ] Authenticate workspace routes with the JWT
-- [ ] Gateway routes for auth, vehicles, saved routes, history, and preferences
-- [ ] Placeholders for calling geospatial, optimization, and intelligence services later
-- [ ] Do not put Module 1â€“3 business logic inside the gateway
-
-## 9. Database
-
-- [ ] Create the `workspace` schema
-- [ ] Migration for `users`
-- [ ] Migration for `user_profiles` (if a profile is separate from login)
-- [ ] Migration for `vehicles`
-- [ ] Migration for `saved_routes`
-- [ ] Migration for `route_history`
-- [ ] Migration for `user_preferences`
-- [ ] Seed data only for local development, with no real secrets
-
-## 10. Frontend shell
-
-- [ ] Create the React app under `frontend`
-- [ ] React Router for the pages above
-- [ ] One API helper (Axios or Fetch) that calls the gateway only
-- [ ] Show loading and error states on each page
-
-## 11. Check that it works
-
-- [ ] Register, login, and open the dashboard
-- [ ] Create, edit, and delete a vehicle
-- [ ] Save, view, reuse, and delete a route
-- [ ] History shows metrics, constraints, and the snapshot
-- [ ] Preferences save a default vehicle
-- [ ] A request without a valid JWT is rejected
-
-## 12. Information Module 4 can supply
-
-Module 4 stores this information and can pass it through the Express gateway. It does not perform geocoding or route analysis.
-
-- [ ] User ID from the verified JWT
-- [ ] Saved vehicle ID
-- [ ] Vehicle type
-- [ ] Fuel type: petrol, diesel, CNG, or electric
-- [ ] Mileage or energy efficiency
-- [ ] Saved route information, when a saved route is selected
-- [ ] Selected vehicle and user preferences, including the default vehicle
+- [ ] Geocoding, maps, and road matrices
+- [ ] Nearest Neighbor, 2-Opt, TSP, or other optimization algorithms
+- [ ] Route explanations, alternatives, simulations, comparisons, fuel/cost/emission estimates, or risk analysis
+- [ ] Vehicle, saved-route, route-history, or user-preference business logic unless later reassigned
