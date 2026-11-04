@@ -1,4 +1,4 @@
-# Module 4 — User Workspace & Route Management
+# Module 4 â€” User Workspace & Route Management
 
 **Owner:** Akshar
 **Status:** Planned (not implemented)
@@ -56,17 +56,32 @@ This checklist is the working to-do list for Module 4. It follows the agreed bas
 - [ ] View one saved route
 - [ ] Reuse a saved route (load it again for planning)
 - [ ] Delete a saved route
+- [ ] Store the originating Module 2 optimization `runId` when applicable
+- [ ] Store the ordered route sequence, including the return to the fixed depot
+- [ ] Store algorithm and route metrics: distance, duration, computation time, feasibility, and improvement percentage when provided
 - [ ] React saved-routes page
 
 ## 5. Route history
 
 - [ ] Design `route_history` table
-- [ ] Store a planning record: metrics, constraints, route snapshot, selected vehicle ID, and saved route reference
+- [ ] Store a planning record: metrics, constraints, optimization configuration, route snapshot, selected vehicle ID, and saved route reference
+- [ ] Store Module 2 `runId`, ordered location IDs, depot, algorithm, and measured results when applicable
 - [ ] List history for the logged-in user
 - [ ] View one history record
 - [ ] React history page
 
-## 6. User preferences
+## 6. Optimization integration
+
+- [ ] Forward optimization requests through the Express gateway; do not implement NN or 2-Opt in Module 4
+- [ ] Consume `POST /api/optimization/solve`
+- [ ] Consume `POST /api/optimization/compare`
+- [ ] Consume `GET /api/optimization/runs/{run_id}`
+- [ ] Consume `GET /api/optimization/health`
+- [ ] Receive and preserve `runId`, status, ordered route, algorithm, distance, duration, computation time, feasibility, and improvement percentage
+- [ ] Distinguish optimization failure from workspace database-save failure
+- [ ] Allow optimization results to be saved, retrieved, and reused
+
+## 7. User preferences
 
 - [ ] Design `user_preferences` table
 - [ ] Store a default/selected vehicle ID
@@ -75,16 +90,16 @@ This checklist is the working to-do list for Module 4. It follows the agreed bas
 - [ ] Read and update preferences for the logged-in user
 - [ ] React preferences page
 
-## 7. Express gateway
+## 8. Express gateway
 
 - [ ] Create the Express app under `backend/gateway`
 - [ ] Use `/api/v1` and JSON
 - [ ] Authenticate workspace routes with the JWT
 - [ ] Gateway routes for auth, vehicles, saved routes, history, and preferences
 - [ ] Placeholders for calling geospatial, optimization, and intelligence services later
-- [ ] Do not put Module 1–3 business logic inside the gateway
+- [ ] Do not put Module 1â€“3 business logic inside the gateway
 
-## 8. Database
+## 9. Database
 
 - [ ] Create the `workspace` schema
 - [ ] Migration for `users`
@@ -95,14 +110,14 @@ This checklist is the working to-do list for Module 4. It follows the agreed bas
 - [ ] Migration for `user_preferences`
 - [ ] Seed data only for local development, with no real secrets
 
-## 9. Frontend shell
+## 10. Frontend shell
 
 - [ ] Create the React app under `frontend`
 - [ ] React Router for the pages above
 - [ ] One API helper (Axios or Fetch) that calls the gateway only
 - [ ] Show loading and error states on each page
 
-## 10. Check that it works
+## 11. Check that it works
 
 - [ ] Register, login, and open the dashboard
 - [ ] Create, edit, and delete a vehicle
@@ -111,7 +126,7 @@ This checklist is the working to-do list for Module 4. It follows the agreed bas
 - [ ] Preferences save a default vehicle
 - [ ] A request without a valid JWT is rejected
 
-## 11. Information Module 4 can supply
+## 12. Information Module 4 can supply
 
 Module 4 stores this information and can pass it through the Express gateway. It does not perform geocoding or route analysis.
 
