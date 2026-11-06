@@ -16,13 +16,13 @@ Module 4 is the authenticated workspace. It collects user inputs, stores user-ow
 
 ## 1. Authentication and profile
 
-- [ ] Create `users` and `user_profiles` tables
-- [ ] Register with email and password
-- [ ] Hash passwords with bcrypt
-- [ ] Login and issue a JWT
-- [ ] Verify JWTs and derive `userId`
-- [ ] Protect workspace routes
-- [ ] Build login, registration, and logout flows
+- [0] Create `users` and `user_profiles` tables
+- [o ] Register with email and password
+- [ o] Hash passwords with bcrypt
+- [ o] Login and issue a JWT
+- [ o] Verify JWTs and derive `userId`
+- [ o] Protect workspace routes
+- [ o] Build login, registration, and logout flows
 
 ## 2. Dashboard and navigation
 
