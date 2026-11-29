@@ -25,4 +25,35 @@ export const loginUser = (email, password) => {
   });
 };
 
+export const getProfile = () => {
+  return api.get('/api/v1/account/profile');
+};
+
+export const updateProfile = (profileData) => {
+  return api.patch('/api/v1/account/profile', profileData);
+};
+
+export const changePassword = (currentPassword, newPassword) => {
+  return api.patch('/api/v1/account/password', {
+    currentPassword,
+    newPassword
+  });
+};
+
+export const getVehicles = () => {
+  return api.get('/api/v1/vehicles');
+};
+
+export const createVehicle = (vehicleData) => {
+  return api.post('/api/v1/vehicles', vehicleData);
+};
+
+export const updateVehicle = (vehicleId, vehicleData) => {
+  return api.patch(`/api/v1/vehicles/${vehicleId}`, vehicleData);
+};
+
+export const deleteVehicle = (vehicleId) => {
+  return api.delete(`/api/v1/vehicles/${vehicleId}`);
+};
+
 export default api;

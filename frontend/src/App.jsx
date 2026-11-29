@@ -7,6 +7,10 @@ import {
 } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import Profile from './pages/Profile';
+import ChangePassword from './pages/ChangePassword';
+import Vehicles from './pages/Vehicles';
+import Navigation from './components/Navigation';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -21,6 +25,13 @@ function App() {
     localStorage.removeItem('routeNinjaToken');
     setIsAuthenticated(false);
   };
+
+  const renderAuthenticatedPage = (page) => (
+    <>
+      <Navigation onLogout={handleLogout} />
+      {page}
+    </>
+  );
 
   return (
     <BrowserRouter>
@@ -40,7 +51,7 @@ function App() {
           path="/dashboard"
           element={
             isAuthenticated ? (
-              <Dashboard onLogout={handleLogout} />
+              renderAuthenticatedPage(<Dashboard />)
             ) : (
               <Navigate to="/login" replace />
             )
@@ -64,6 +75,39 @@ function App() {
               to={isAuthenticated ? '/dashboard' : '/login'}
               replace
             />
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<Profile />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/change-password"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<ChangePassword />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/vehicles"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<Vehicles />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
           }
         />
       </Routes>

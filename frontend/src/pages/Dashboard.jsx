@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getDashboard } from '../services/api';
 
-function Dashboard({ onLogout }) {
+function Dashboard() {
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -57,10 +57,6 @@ function Dashboard({ onLogout }) {
           ))}
         </div>
       </section>
-
-      <button type="button" onClick={onLogout}>
-        Log out
-      </button>
     </main>
   );
 }
