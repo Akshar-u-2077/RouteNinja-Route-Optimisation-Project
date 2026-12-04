@@ -10,7 +10,10 @@ import Login from './pages/Login';
 import Profile from './pages/Profile';
 import ChangePassword from './pages/ChangePassword';
 import Vehicles from './pages/Vehicles';
+import SavedRoutes from './pages/SavedRoutes';
+import RouteHistory from './pages/RouteHistory';
 import Navigation from './components/Navigation';
+import Preferences from './pages/Preferences';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -105,6 +108,39 @@ function App() {
           element={
             isAuthenticated ? (
               renderAuthenticatedPage(<Vehicles />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/saved-routes"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<SavedRoutes />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/route-history"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<RouteHistory />)
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/preferences"
+          element={
+            isAuthenticated ? (
+              renderAuthenticatedPage(<Preferences />)
             ) : (
               <Navigate to="/login" replace />
             )

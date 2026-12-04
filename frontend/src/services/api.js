@@ -56,4 +56,40 @@ export const deleteVehicle = (vehicleId) => {
   return api.delete(`/api/v1/vehicles/${vehicleId}`);
 };
 
+export const getSavedRoutes = () => {
+  return api.get('/api/v1/saved-routes');
+};
+
+export const getSavedRoute = (savedRouteId) => {
+  return api.get(`/api/v1/saved-routes/${savedRouteId}`);
+};
+
+export const createSavedRoute = (routeData) => {
+  return api.post('/api/v1/saved-routes', routeData);
+};
+
+export const deleteSavedRoute = (savedRouteId) => {
+  return api.delete(`/api/v1/saved-routes/${savedRouteId}`);
+};
+
+export const getRouteHistory = () => {
+  return api.get('/api/v1/route-history');
+};
+
+export const getRouteHistoryEntry = (historyId) => {
+  return api.get(`/api/v1/route-history/${historyId}`);
+};
+
+export const createRouteHistory = (historyData) => {
+  return api.post('/api/v1/route-history', historyData);
+};
+
+export const getPreferences = () => {
+  return api.get('/api/v1/preferences');
+};
+
+export const updatePreferences = (preferencesData) => {
+  return api.patch('/api/v1/preferences', preferencesData);
+};
+
 export default api;

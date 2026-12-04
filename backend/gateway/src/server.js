@@ -6,6 +6,9 @@ const authRoutes = require('./routes/authRoutes');
 const accountRoutes = require('./routes/accountRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const vehicleRoutes = require('./routes/vehicleRoutes');
+const savedRoutes = require('./routes/savedRoutes');
+const routeHistoryRoutes = require('./routes/routeHistoryRoutes');
+const preferencesRoutes = require('./routes/preferencesRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +27,9 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/account', accountRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/vehicles', vehicleRoutes);
+app.use('/api/v1/saved-routes', savedRoutes);
+app.use('/api/v1/route-history', routeHistoryRoutes);
+app.use('/api/v1/preferences', preferencesRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

@@ -1,5 +1,4 @@
 import { NavLink } from 'react-router-dom';
-
 function Navigation({ onLogout }) {
   return (
     <nav>
@@ -7,11 +6,13 @@ function Navigation({ onLogout }) {
       <NavLink to="/profile">Profile</NavLink>{' '}
       <NavLink to="/change-password">Change Password</NavLink>{' '}
       <NavLink to="/vehicles">Vehicles</NavLink>{' '}
+      <NavLink to="/saved-routes">Saved Routes</NavLink>{' '}
+      <NavLink to="/route-history">Route History</NavLink>{' '}
+      <NavLink to="/preferences">Preferences</NavLink>{' '}
       <button type="button" onClick={onLogout}>
         Log out
       </button>
     </nav>
   );
 }
-
 export default Navigation;
