@@ -12,6 +12,9 @@ const userRoutes = require('./routes/userRoutes');
 const workspaceRoutes = require('./routes/workspaceRoutes');
 const routeSelectionRoutes = require('./routes/routeSelectionRoutes');
 const preferencesRoutes = require('./routes/preferencesRoutes');
+const geospatialRoutes = require('./routes/geospatialRoutes');
+const optimizationRoutes = require('./routes/optimizationRoutes');
+const intelligenceRoutes = require('./routes/intelligenceRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -36,6 +39,9 @@ app.use('/api/v1/preferences', preferencesRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/workspace/routes', routeSelectionRoutes);
 app.use('/api/v1/workspace', workspaceRoutes);
+app.use('/api/v1/geospatial', geospatialRoutes);
+app.use('/api/v1/optimization', optimizationRoutes);
+app.use('/api/v1/intelligence', intelligenceRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
