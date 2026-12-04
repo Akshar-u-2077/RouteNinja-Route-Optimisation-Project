@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { loginUser } from '../services/api';
+import { Link } from 'react-router-dom';
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');
@@ -64,6 +65,11 @@ function Login({ onLogin }) {
           {loading ? 'Logging in...' : 'Log in'}
         </button>
       </form>
+
+      <p>
+        Do not have an account?{' '}
+        <Link to="/register">Create one</Link>
+      </p>
     </main>
   );
 }

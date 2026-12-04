@@ -25,6 +25,18 @@ export const loginUser = (email, password) => {
   });
 };
 
+export const registerUser = (
+  email,
+  password,
+  displayName
+) => {
+  return api.post('/api/v1/auth/register', {
+    email,
+    password,
+    displayName
+  });
+};
+
 export const getProfile = () => {
   return api.get('/api/v1/account/profile');
 };

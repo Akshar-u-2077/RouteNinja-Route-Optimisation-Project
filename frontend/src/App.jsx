@@ -14,6 +14,7 @@ import SavedRoutes from './pages/SavedRoutes';
 import RouteHistory from './pages/RouteHistory';
 import Navigation from './components/Navigation';
 import Preferences from './pages/Preferences';
+import Register from './pages/Register';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -143,6 +144,17 @@ function App() {
               renderAuthenticatedPage(<Preferences />)
             ) : (
               <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            isAuthenticated ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <Register />
             )
           }
         />
