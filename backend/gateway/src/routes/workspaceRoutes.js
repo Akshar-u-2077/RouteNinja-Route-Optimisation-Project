@@ -26,6 +26,9 @@ const {
   updatePreferences
 } = require('../controllers/preferencesController');
 
+const { getVehicleById } = require('../controllers/vehicleDetailController');
+const { updateSavedRoute } = require('../controllers/savedRouteDetailController');
+
 const router = express.Router();
 
 router.use(canonicalBoundary);
@@ -39,12 +42,14 @@ router.get('/dashboard', ...canonical(getDashboard));
 
 router.get('/vehicles', ...canonical(getVehicles));
 router.post('/vehicles', ...canonical(createVehicle));
+router.get('/vehicles/:vehicle_id', ...canonical(getVehicleById));
 router.put('/vehicles/:vehicle_id', ...canonical(updateVehicle));
 router.delete('/vehicles/:vehicle_id', ...canonical(deleteVehicle));
 
 router.get('/routes', ...canonical(getSavedRoutes));
 router.post('/routes', ...canonical(createSavedRoute));
 router.get('/routes/:route_id', ...canonical(getSavedRoute));
+router.put('/routes/:route_id', ...canonical(updateSavedRoute));
 router.delete('/routes/:route_id', ...canonical(deleteSavedRoute));
 
 router.get('/history', ...canonical(getRouteHistory));

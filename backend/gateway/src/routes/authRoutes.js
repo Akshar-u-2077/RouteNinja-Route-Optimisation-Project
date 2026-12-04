@@ -7,11 +7,9 @@ const router = express.Router();
 router.post('/register', register);
 router.post('/login', login);
 
-router.get('/me', authenticateToken, (req, res) => {
-  res.status(200).json({
-    message: 'You are authenticated',
-    userId: req.userId,
-    email: req.userEmail
+router.post('/logout', authenticateToken, (req, res) => {
+  return res.status(200).json({
+    message: 'Logout successful'
   });
 });
 

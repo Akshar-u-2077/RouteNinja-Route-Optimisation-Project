@@ -95,9 +95,16 @@ const canonicalNotFound = (req, res) => {
   });
 };
 
+const canonicalCaseAdapter = (controller) => (req, res, next) => {
+  return canonicalBoundary(req, res, () =>
+    controller(req, res, next)
+  );
+};
+
 module.exports = {
   camelToSnake,
   snakeToCamel,
   canonicalBoundary,
+  canonicalCaseAdapter,
   canonicalNotFound
 };
