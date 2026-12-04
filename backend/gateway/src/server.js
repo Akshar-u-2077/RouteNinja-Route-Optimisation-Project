@@ -8,6 +8,8 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const vehicleRoutes = require('./routes/vehicleRoutes');
 const savedRoutes = require('./routes/savedRoutes');
 const routeHistoryRoutes = require('./routes/routeHistoryRoutes');
+const userRoutes = require('./routes/userRoutes');
+const workspaceRoutes = require('./routes/workspaceRoutes');
 const preferencesRoutes = require('./routes/preferencesRoutes');
 
 const app = express();
@@ -30,6 +32,8 @@ app.use('/api/v1/vehicles', vehicleRoutes);
 app.use('/api/v1/saved-routes', savedRoutes);
 app.use('/api/v1/route-history', routeHistoryRoutes);
 app.use('/api/v1/preferences', preferencesRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/workspace', workspaceRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
