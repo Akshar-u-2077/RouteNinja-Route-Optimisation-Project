@@ -73,44 +73,50 @@ function Register() {
   };
 
   return (
-    <main>
-      <h1>Create a RouteNinja account</h1>
+    <div className="auth-card">
+      <div className="auth-brand">
+        Route<span>Ninja</span>
+      </div>
+      <div className="auth-subtitle">Create your RouteNinja account</div>
 
-      {message && <p>{message}</p>}
-      {error && <p>{error}</p>}
+      {message && <div className="alert-success">{message}</div>}
+      {error && <div className="alert-error">{error}</div>}
 
-      {!message && (
+      {!message ? (
         <form onSubmit={handleSubmit}>
-          <div>
-            <label htmlFor="displayName">Display name</label>
+          <div className="form-group">
+            <label htmlFor="displayName">Display Name</label>
             <input
               id="displayName"
               name="displayName"
               type="text"
+              placeholder="John Doe"
               value={form.displayName}
               onChange={handleChange}
               required
             />
           </div>
 
-          <div>
-            <label htmlFor="email">Email</label>
+          <div className="form-group">
+            <label htmlFor="email">Email Address</label>
             <input
               id="email"
               name="email"
               type="email"
+              placeholder="user@example.com"
               value={form.email}
               onChange={handleChange}
               required
             />
           </div>
 
-          <div>
+          <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
               id="password"
               name="password"
               type="password"
+              placeholder="••••••••"
               value={form.password}
               onChange={handleChange}
               minLength="8"
@@ -118,14 +124,13 @@ function Register() {
             />
           </div>
 
-          <div>
-            <label htmlFor="confirmPassword">
-              Confirm password
-            </label>
+          <div className="form-group">
+            <label htmlFor="confirmPassword">Confirm Password</label>
             <input
               id="confirmPassword"
               name="confirmPassword"
               type="password"
+              placeholder="••••••••"
               value={form.confirmPassword}
               onChange={handleChange}
               minLength="8"
@@ -133,26 +138,28 @@ function Register() {
             />
           </div>
 
-          <button type="submit" disabled={loading}>
-            {loading ? 'Creating account...' : 'Create account'}
+          <button type="submit" disabled={loading} style={{ marginTop: '8px' }}>
+            {loading ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
-      )}
-
-      <p>
-        Already have an account?{' '}
-        <Link to="/login">Log in</Link>
-      </p>
-
-      {message && (
+      ) : (
         <button
           type="button"
+          className="btn-primary"
           onClick={() => navigate('/login')}
+          style={{ width: '100%', marginTop: '10px' }}
         >
-          Go to login
+          Go to Sign In
         </button>
       )}
-    </main>
+
+      <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: '#64748b' }}>
+        Already have an account?{' '}
+        <Link to="/login" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'none' }}>
+          Sign In
+        </Link>
+      </p>
+    </div>
   );
 }
 

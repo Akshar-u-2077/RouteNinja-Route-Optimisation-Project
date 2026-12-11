@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { loginUser } from '../services/api';
 import { Link } from 'react-router-dom';
+import { loginUser } from '../services/api';
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');
@@ -33,44 +33,51 @@ function Login({ onLogin }) {
   };
 
   return (
-    <main>
-      <h1>RouteNinja Login</h1>
+    <div className="auth-card">
+      <div className="auth-brand">
+        Route<span>Ninja</span>
+      </div>
+      <div className="auth-subtitle">Sign in to your workspace</div>
+
+      {error && <div className="alert-error">{error}</div>}
 
       <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
+        <div className="form-group">
+          <label htmlFor="email">Email Address</label>
           <input
             id="email"
             type="email"
+            placeholder="user@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
           />
         </div>
 
-        <div>
+        <div className="form-group">
           <label htmlFor="password">Password</label>
           <input
             id="password"
             type="password"
+            placeholder="••••••••"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
           />
         </div>
 
-        {error && <p>{error}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Log in'}
+        <button type="submit" disabled={loading} style={{ marginTop: '8px' }}>
+          {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
 
-      <p>
-        Do not have an account?{' '}
-        <Link to="/register">Create one</Link>
+      <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: '#64748b' }}>
+        Don&apos;t have an account?{' '}
+        <Link to="/register" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'none' }}>
+          Create one
+        </Link>
       </p>
-    </main>
+    </div>
   );
 }
 

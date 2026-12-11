@@ -16,6 +16,7 @@ import Navigation from './components/Navigation';
 import Preferences from './pages/Preferences';
 import Register from './pages/Register';
 import RoutePlanning from './pages/RoutePlanning';
+import './App.css';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -32,10 +33,12 @@ function App() {
   };
 
   const renderAuthenticatedPage = (page) => (
-    <>
+    <div className="app-layout">
       <Navigation onLogout={handleLogout} />
-      {page}
-    </>
+      <main className="app-main-content">
+        {page}
+      </main>
+    </div>
   );
 
   return (
@@ -47,7 +50,22 @@ function App() {
             isAuthenticated ? (
               <Navigate to="/dashboard" replace />
             ) : (
-              <Login onLogin={handleLogin} />
+              <div className="auth-wrapper">
+                <Login onLogin={handleLogin} />
+              </div>
+            )
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            isAuthenticated ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <div className="auth-wrapper">
+                <Register />
+              </div>
             )
           }
         />
@@ -145,17 +163,6 @@ function App() {
               renderAuthenticatedPage(<Preferences />)
             ) : (
               <Navigate to="/login" replace />
-            )
-          }
-        />
-
-        <Route
-          path="/register"
-          element={
-            isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
-            ) : (
-              <Register />
             )
           }
         />
