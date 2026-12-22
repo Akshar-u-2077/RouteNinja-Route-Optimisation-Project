@@ -146,24 +146,6 @@ Open `http://localhost:5173` in your browser.
 
 Visit `docs/screenshots/` for genuine application screenshots with captions.
 
-## Implemented vs Planned Feature Table
-
-| Feature | Status |
-|---|---|
-| User registration & login | TODO |
-| Protected routes & JWT | TODO |
-| Profile management | TODO |
-| Vehicle CRUD | TODO |
-| Address entry & Nominatim geocoding | TODO |
-| OSRM distance/duration matrices | TODO |
-| Nearest Neighbor optimization | TODO |
-| NN + 2-Opt optimization | TODO |
-| Leaflet map with route geometry | TODO |
-| Route explanations | TODO |
-| Route alternatives | TODO |
-| What-if simulations | TODO |
-| Vehicle fuel/cost analysis | TODO |
-| Saved routes and history | TODO |
 
 ## Troubleshooting
 
